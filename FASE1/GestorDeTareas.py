@@ -1,4 +1,6 @@
 from datetime import date
+import json
+import os
 
 listadoTareas = []
 visitas = 0
@@ -27,7 +29,16 @@ def add_task(valor):
             "Fecha": date.today().strftime("%d/%m/%Y")
         }
 
+        if os.path.exists("tareas.json"):
+            with open("tareas.json" , "r") as archivo:
+                listadoTareas = json.load(archivo)
+        else:
+            listadoTareas = []
+
         listadoTareas.append(constTarea)
+
+        with open("tareas.json" , "w") as archivo:
+            json.dump(listadoTareas, archivo, indent=4)
 
         return print("La tarea a sido agregada")
     else:
